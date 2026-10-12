@@ -321,10 +321,15 @@
             <span class="label">CURRENCY NOW CAPITAL ($)</span>
             <input type="number" id="binomo_now" placeholder="0" oninput="calculate()">
         </div>
+
+        <div class="result-panel" style="margin-top:10px;">
+            <span class="label" style="color: white; opacity: 0.8;">Total Settlement (Before)</span>
+            <div id="result_before" style="font-size: 30px; font-weight: 800;">₹ 0.00</div>
+        </div>
     </div>
 
     <div class="result-panel">
-        <span class="label" style="color: white; opacity: 0.8;">Total Settlement</span>
+        <span class="label" style="color: white; opacity: 0.8;">Total Settlement (Now)</span>
         <div id="result" style="font-size: 30px; font-weight: 800;">₹ 0.00</div>
     </div>
 
@@ -388,9 +393,12 @@
         const b_usd = parseFloat(document.getElementById('bal_usd').value) || 0;
         const b_omr = parseFloat(document.getElementById('bal_omr').value) || 0;
         const b_now = parseFloat(document.getElementById('binomo_now').value) || 0;
+        const b_before = parseFloat(document.getElementById('binomo_before').value) || 0;
 
         const total = (b_inr * r_inr) + (b_usd * r_usd) + (b_omr * r_omr) + (b_now * r_usd);
         document.getElementById('result').innerText = "₹ " + total.toLocaleString('en-IN', {minimumFractionDigits: 2});
+        const totalBefore = (b_inr * r_inr) + (b_usd * r_usd) + (b_omr * r_omr) + (b_before * r_usd);
+        document.getElementById('result_before').innerText = "₹ " + totalBefore.toLocaleString('en-IN', {minimumFractionDigits: 2});
 
         const inputs = {
             r_inr: document.getElementById('rate_inr').value,
