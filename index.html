@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exchange Pro - Currency Smart Edition</title>
+    <meta name="theme-color" content="#aa771c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Exchange Pro">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -157,13 +164,51 @@
         #historyPage.active { left: 0; }
 
         .hist-header {
-            padding: 10px 15px;
+            padding: 14px 16px;
             display: flex;
             align-items: center;
-            gap: 15px;
-            border-bottom: 2px solid var(--gold-light);
-            background: #fff;
+            justify-content: space-between;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-main));
+            box-shadow: 0 3px 12px rgba(170, 119, 28, 0.35);
+            position: relative;
+            z-index: 2;
         }
+
+        .hist-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 0.2px;
+        }
+
+        .hist-title .ico {
+            width: 32px; height: 32px;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .close-btn {
+            width: 38px; height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .close-btn:hover { background: rgba(255,255,255,0.35); }
+        .close-btn:active { transform: scale(0.9); }
 
         .batch-actions {
             padding: 6px 12px;
@@ -250,6 +295,140 @@
         .stat-val.profit-plus { color: #10b981; }
         .stat-val.profit-minus { color: #ef4444; }
 
+        /* WITHDRAW SECTION */
+        .withdraw-section {
+            margin: 0 10px 25px 10px;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid var(--gold-main);
+            border-left: 6px solid var(--gold-main);
+            border-bottom: 6px solid var(--gold-main);
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(191, 149, 63, 0.15);
+        }
+
+        .withdraw-row {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .withdraw-input-wrap {
+            flex: 1;
+            min-width: 0;
+            background: #fffdf5;
+            border: 1px solid #eee;
+            border-top: 2px solid var(--gold-main);
+            border-radius: 12px;
+            padding: 6px 10px;
+        }
+
+        .withdraw-input-wrap input { background: transparent; font-size: 20px; }
+
+        .withdraw-btn {
+            padding: 0 18px;
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(185, 28, 28, 0.3);
+            white-space: nowrap;
+        }
+        .withdraw-btn:active { transform: scale(0.96); }
+
+        .withdraw-preview {
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dark-text);
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 6px 8px;
+            display: none;
+            line-height: 1.5;
+        }
+        .withdraw-preview b.down { color: var(--danger); }
+
+        .hist-tag {
+            font-size: 8px;
+            font-weight: 800;
+            color: #fff;
+            background: var(--danger);
+            padding: 1px 6px;
+            border-radius: 20px;
+            letter-spacing: 0.4px;
+        }
+
+        /* INSTALL POPUP */
+        #installOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        #installOverlay.show { display: flex; }
+        #installOverlay.visible { opacity: 1; }
+
+        .install-sheet {
+            width: 100%;
+            max-width: 450px;
+            background: #fff;
+            border-radius: 24px 24px 0 0;
+            padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+            box-sizing: border-box;
+            transform: translateY(100%);
+            transition: transform 0.35s ease-out;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.25);
+        }
+        #installOverlay.visible .install-sheet { transform: translateY(0); }
+
+        .install-handle {
+            width: 40px; height: 4px; background: #ddd;
+            border-radius: 4px; margin: -10px auto 14px;
+        }
+
+        .install-head { display: flex; align-items: center; gap: 14px; }
+        .install-head img { width: 60px; height: 60px; border-radius: 14px; box-shadow: 0 4px 12px rgba(170,119,28,0.35); }
+        .install-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--dark-text); }
+        .install-head p { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: #718096; }
+
+        .install-feats { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 8px; }
+        .install-feats li {
+            font-size: 13px; font-weight: 700; color: var(--dark-text);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .install-feats li span {
+            width: 26px; height: 26px; border-radius: 8px; background: var(--gold-light);
+            display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+        }
+
+        .install-ios {
+            display: none; background: #fffdf5; border: 1px dashed var(--gold-main);
+            border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700;
+            color: var(--dark-text); margin-bottom: 14px; line-height: 1.6;
+        }
+
+        .install-actions { display: flex; gap: 10px; }
+        .install-actions button {
+            flex: 1; padding: 14px; border-radius: 14px; font-size: 15px;
+            font-weight: 800; border: none; cursor: pointer;
+            font-family: inherit;
+        }
+        #installLater { background: #f1f3f5; color: #4a5568; }
+        #installNow {
+            background: linear-gradient(to right, var(--gold-dark), var(--gold-main));
+            color: #fff; box-shadow: 0 5px 15px rgba(170, 119, 28, 0.3);
+            flex: 1.4;
+        }
+
         /* TOAST POPUP */
         .toast {
             display: none;
@@ -258,7 +437,7 @@
             transform: translateX(-50%);
             padding: 12px 25px;
             border-radius: 50px;
-            z-index: 2000;
+            z-index: 4000;
             font-weight: 700;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             color: white;
@@ -334,12 +513,24 @@
     </div>
 
     <button class="save-btn" onclick="saveData()">💾 SAVE SETTLEMENT</button>
+
+    <!-- WITHDRAW SECTION -->
+    <div class="withdraw-section">
+        <span class="label">WITHDRAW AMOUNT ($)</span>
+        <div class="withdraw-row">
+            <div class="withdraw-input-wrap">
+                <input type="number" id="withdraw_amt" placeholder="0" inputmode="decimal" oninput="previewWithdraw()">
+            </div>
+            <button class="withdraw-btn" onclick="withdrawCapital()">⬇ WITHDRAW</button>
+        </div>
+        <div id="withdrawPreview" class="withdraw-preview"></div>
+    </div>
 </div>
 
 <div id="historyPage">
     <div class="hist-header">
-        <button onclick="closeHistory()" style="background:none; border:none; font-size: 22px; color: var(--gold-dark); cursor:pointer;">←</button>
-        <h2 style="margin:0; font-size: 16px; color: var(--gold-dark);">Currency History</h2>
+        <h2 class="hist-title"><span class="ico">📋</span>Currency History</h2>
+        <button class="close-btn" onclick="closeHistory(true)" aria-label="Close">✕</button>
     </div>
 
     <div class="batch-actions">
@@ -353,6 +544,32 @@
     </div>
 
     <div class="hist-list" id="histList"></div>
+</div>
+
+<!-- PWA INSTALL POPUP -->
+<div id="installOverlay">
+    <div class="install-sheet" role="dialog" aria-label="Install Exchange Pro">
+        <div class="install-handle"></div>
+        <div class="install-head">
+            <img src="icon-192.png" alt="Exchange Pro">
+            <div>
+                <h3>Install Exchange Pro</h3>
+                <p>Add to your home screen for quick access</p>
+            </div>
+        </div>
+        <ul class="install-feats">
+            <li><span>⚡</span>Fast launch, full-screen app experience</li>
+            <li><span>📴</span>Works offline, data saved on your device</li>
+            <li><span>💱</span>Live settlement, withdraw &amp; history</li>
+        </ul>
+        <div id="installIos" class="install-ios">
+            iPhone par: Safari me <b>Share</b> (⬆️) dabayein, phir <b>Add to Home Screen</b> chunein.
+        </div>
+        <div class="install-actions">
+            <button id="installLater">Not now</button>
+            <button id="installNow">⬇ Install App</button>
+        </div>
+    </div>
 </div>
 
 <div id="toastMsg" class="toast"></div>
@@ -427,7 +644,7 @@
 
         const profit = (currentNow - effectiveBefore).toFixed(2);
 
-        if (history.length > 0 && history[0].now === currentNow.toFixed(2) && history[0].before === effectiveBefore.toFixed(2)) {
+        if (history.length > 0 && history[0].now === currentNow.toFixed(2) && (history[0].before === effectiveBefore.toFixed(2) || history[0].type === 'withdraw')) {
             showToast("Already Saved! ⚠️", "#e67e22");
             return;
         }
@@ -453,8 +670,11 @@
         renderHistory();
     }
 
-    function closeHistory() {
+    function closeHistory(fromButton) {
         document.getElementById('historyPage').classList.remove('active');
+        if (fromButton === true && window.history.state && window.history.state.page === "history") {
+            window.history.back();
+        }
     }
 
     function renderHistory() {
@@ -469,10 +689,36 @@
             const beforeVal = item.before !== undefined ? item.before : '0.00';
             const pVal = parseFloat(item.profit) || 0;
             
-            totalBenefit += pVal;
+            if (item.type !== 'withdraw') totalBenefit += pVal;
 
             const profitSign = pVal >= 0 ? '+' : '';
             const profitClass = pVal >= 0 ? 'profit-plus' : 'profit-minus';
+
+            if (item.type === 'withdraw') {
+                container.innerHTML += `
+                <div class="hist-item" style="border-left-color: var(--danger);">
+                    <div class="hist-top-row">
+                        <input type="checkbox" class="row-check" data-index="${index}">
+                        <div class="hist-time">⏱ ${item.time}</div>
+                        <span class="hist-tag">WITHDRAW</span>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-lbl">BEFORE</span>
+                            <span class="stat-val">$${beforeVal}</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-lbl">NOW</span>
+                            <span class="stat-val">$${nowVal}</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-lbl">OUT</span>
+                            <span class="stat-val profit-minus">-$${item.withdraw}</span>
+                        </div>
+                    </div>
+                </div>`;
+                return;
+            }
 
             container.innerHTML += `
                 <div class="hist-item">
@@ -505,6 +751,65 @@
         totalBadge.style.borderColor = totalBenefit >= 0 ? '#a8e6cf' : '#f8b4b4';
     }
 
+    const r2 = n => Math.round(n * 100) / 100;
+    const fmtINR = n => "₹ " + n.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+    function getTotals(capital) {
+        const r_inr = parseFloat(document.getElementById('rate_inr').value) || 0;
+        const r_usd = parseFloat(document.getElementById('rate_usd').value) || 0;
+        const r_omr = parseFloat(document.getElementById('rate_omr').value) || 0;
+        const b_inr = parseFloat(document.getElementById('bal_inr').value) || 0;
+        const b_usd = parseFloat(document.getElementById('bal_usd').value) || 0;
+        const b_omr = parseFloat(document.getElementById('bal_omr').value) || 0;
+        return (b_inr * r_inr) + (b_usd * r_usd) + (b_omr * r_omr) + (capital * r_usd);
+    }
+
+    // Live preview while typing the withdraw amount
+    function previewWithdraw() {
+        const box = document.getElementById('withdrawPreview');
+        const amt = parseFloat(document.getElementById('withdraw_amt').value) || 0;
+        const cur = parseFloat(document.getElementById('binomo_now').value) || 0;
+        if (amt <= 0) { box.style.display = 'none'; return; }
+        box.style.display = 'block';
+        if (amt > cur) {
+            box.innerHTML = '<b class="down">⚠ Amount capital se zyada hai ($' + cur.toFixed(2) + ')</b>';
+            return;
+        }
+        const newCap = r2(cur - amt);
+        box.innerHTML =
+            'Capital: $' + cur.toFixed(2) + ' → <b class="down">$' + newCap.toFixed(2) + '</b><br>' +
+            'Settlement: ' + fmtINR(getTotals(cur)) + ' → <b class="down">' + fmtINR(getTotals(newCap)) + '</b>';
+    }
+
+    function withdrawCapital() {
+        const amtEl = document.getElementById('withdraw_amt');
+        const nowEl = document.getElementById('binomo_now');
+        const amt = r2(parseFloat(amtEl.value) || 0);
+        const cur = r2(parseFloat(nowEl.value) || 0);
+
+        if (amt <= 0) { showToast("Valid amount daalein ⚠️", "#e67e22"); return; }
+        if (amt > cur) { showToast("Capital kam hai ❌", "#ef4444"); return; }
+
+        const newNow = r2(cur - amt);
+        let history = JSON.parse(localStorage.getItem('goldHistory') || '[]');
+        history.unshift({
+            type: 'withdraw',
+            time: new Date().toLocaleString(),
+            before: cur.toFixed(2),
+            now: newNow.toFixed(2),
+            withdraw: amt.toFixed(2),
+            profit: '0.00'
+        });
+        localStorage.setItem('goldHistory', JSON.stringify(history));
+
+        nowEl.value = newNow;
+        amtEl.value = '';
+        calculate();
+        previewWithdraw();
+        renderHistory();
+        showToast("Withdraw Done! -$" + amt.toFixed(2), "#b91c1c");
+    }
+
     function toggleSelectAll() {
         const master = document.getElementById('selectAll');
         document.querySelectorAll('.row-check').forEach(c => c.checked = master.checked);
@@ -521,6 +826,63 @@
         document.getElementById('selectAll').checked = false;
         renderHistory();
         showToast("Deleted! 🗑️", "#ef4444");
+    }
+
+    // ===== PWA: service worker + install popup =====
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+
+    let deferredPrompt = null;
+    const overlay = document.getElementById('installOverlay');
+    const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+
+    function showInstallPopup() {
+        if (isStandalone() || sessionStorage.getItem('installDismissed')) return;
+        overlay.classList.add('show');
+        requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('visible')));
+    }
+
+    function hideInstallPopup() {
+        overlay.classList.remove('visible');
+        setTimeout(() => overlay.classList.remove('show'), 300);
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredPrompt = e;
+        setTimeout(showInstallPopup, 1200);
+    });
+
+    window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        hideInstallPopup();
+        showToast("App Installed! ✅", "#2d3436");
+    });
+
+    document.getElementById('installNow').addEventListener('click', async () => {
+        if (!deferredPrompt) { hideInstallPopup(); return; }
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        hideInstallPopup();
+    });
+
+    document.getElementById('installLater').addEventListener('click', () => {
+        sessionStorage.setItem('installDismissed', '1');
+        hideInstallPopup();
+    });
+
+    overlay.addEventListener('click', e => {
+        if (e.target === overlay) document.getElementById('installLater').click();
+    });
+
+    // iOS has no install prompt: show manual steps
+    if (isIOS && !isStandalone()) {
+        document.getElementById('installIos').style.display = 'block';
+        document.getElementById('installNow').style.display = 'none';
+        setTimeout(showInstallPopup, 1500);
     }
 </script>
 </body>
